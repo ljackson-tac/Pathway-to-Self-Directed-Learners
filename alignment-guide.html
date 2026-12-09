@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Obelisk, Bloom's and DOK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0F2346;--muted:#5a6b82;--line:#dfe5ee}
+body{width:1700px;height:2200px;background:#F7F9FC;font-family:Inter,"Liberation Sans",sans-serif;color:var(--navy);position:relative;overflow:hidden}
+.bgdots{position:absolute;inset:0;background-image:radial-gradient(#dfe6ef 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.5}
+.wrap{position:absolute;left:60px;right:60px;top:52px}
+header{text-align:center}
+.eyebrow{font-size:16px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#1A9A8C}
+h1{font-family:"Inter Display",Inter,sans-serif;font-size:50px;font-weight:800;letter-spacing:-.015em;margin-top:8px}
+h1 span{color:#D9A21B}
+.sub{font-size:19px;color:var(--muted);margin-top:8px}
+.rule{width:110px;height:5px;border-radius:3px;margin:16px auto 0;background:linear-gradient(90deg,#0F2346,#126E82,#3FA45B,#F6C23E)}
+.grid{display:grid;grid-template-columns:250px 250px 190px 1fr 1fr;column-gap:22px;margin-top:26px}
+.hd{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);align-self:end;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.capcell{height:84px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.row{display:contents}
+.cell{padding:16px 0;border-bottom:1px solid var(--line);height:196px;display:flex;flex-direction:column;justify-content:center}
+.ob{border-bottom:none;padding:0;align-items:center;justify-content:stretch;height:196px;padding:3px 0}
+.blk{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px;position:relative}
+.blk::after{content:"";position:absolute;top:0;bottom:0;right:0;width:22%;background:rgba(0,0,0,.10);clip-path:inherit}
+.blk .n{font-size:11.5px;font-weight:800;letter-spacing:.16em;opacity:.7}
+.blk .tt{font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:18px;line-height:1.15;margin-top:5px;text-wrap:balance;letter-spacing:.02em}
+.blk .role{font-size:12px;font-weight:600;margin-top:7px;opacity:.85;font-style:italic}
+.bars{display:flex;gap:4px;margin:2px 0 10px}
+.bars i{flex:1;height:10px;border-radius:3px;background:#e3e8f0}
+.bars.dash i{background:repeating-linear-gradient(45deg,#d3dbe6 0 4px,#eef2f7 4px 8px)}
+.lv{font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:20px;line-height:1.15}
+.lv2{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+.blabels{display:flex;gap:4px;font-size:9.5px;font-weight:700;color:#8a98ab;letter-spacing:.02em;margin-top:-6px;margin-bottom:8px}
+.blabels span{flex:1;text-align:center}
+.dlabels{display:flex;gap:4px;font-size:10px;font-weight:700;color:#8a98ab;margin-top:-6px;margin-bottom:8px}
+.dlabels span{flex:1;text-align:center}
+.plan{font-size:15.5px;line-height:1.45}
+.plan b{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+.stu{font-size:15px;line-height:1.42}
+.stems{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.stems span{font-size:13px;font-style:italic;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:#33475f}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px;box-shadow:0 2px 8px rgba(15,35,70,.05)}
+.card h3{font-family:"Inter Display",Inter,sans-serif;font-size:21px;font-weight:800;margin-bottom:14px}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:44px;font-size:15.5px;line-height:1.45;margin-bottom:11px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+ol.steps li:nth-child(2)::before{background:#17406B}ol.steps li:nth-child(3)::before{background:#126E82}ol.steps li:nth-child(4)::before{background:#178F86}ol.steps li:nth-child(5)::before{background:#3A9A55}ol.steps li:nth-child(6)::before{background:#D9A21B}
+.note{font-size:15.5px;line-height:1.45;margin-bottom:13px;padding-left:16px;border-left:4px solid #F4BE2E}
+.note b{display:block;margin-bottom:2px}
+.src{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
+</style></head>
+<body><div class="bgdots"></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">A Teacher's Planning Guide</div>
+  <h1>Aligning the Obelisk with <span>Bloom's &amp; DOK</span></h1>
+  <div class="sub">As students take more ownership, they can sustain more complex thinking. Use this to plan both at once.</div>
+  <div class="rule"></div>
+</header>
+<div class="grid" id="grid">
+  <div class="capcell"><svg width="250" height="84" viewBox="0 0 250 84"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD24D" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="125" cy="22" r="40" fill="url(#g)"/><path d="M33,84 L217,84 L125,22 Z" fill="#F6C23E"/><path d="M142,84 L217,84 L125,22 Z" fill="#D9A21B"/>
+    <path d="M125,4 L130,15 L142,16 L133,24 L136,36 L125,30 L114,36 L117,24 L108,16 L120,15 Z" fill="#fff" stroke="#F4BE2E" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+  <div class="hd">BLOOM'S TAXONOMY (REVISED)</div>
+  <div class="hd">WEBB'S DOK</div>
+  <div class="hd">TEACHER PLANNING MOVE</div>
+  <div class="hd">WHAT STUDENTS DO · QUESTION STEMS</div>
+</div>
+<div class="bottom">
+  <div class="card"><h3>Plan a lesson or unit with the obelisk</h3>
+  <ol class="steps">
+    <li><b>Unpack the standard (Tier 3).</b> The verb and content point to a Bloom's level. The complexity of the final task sets the DOK. Write success criteria at that level.</li>
+    <li><b>Check the foundation (Tiers 1–2).</b> Will the routines and climate support the target task? Rehearse any protocol it needs before you rely on it.</li>
+    <li><b>Teach to fluency (Tier 4).</b> Model and guide the knowledge and skills (DOK 1–2) students need before they can think strategically with them.</li>
+    <li><b>Check at the target level (Tier 5).</b> Write at least one hinge question or exit ticket that matches the success criteria, not only recall.</li>
+    <li><b>Hand over the thinking (Tier 6).</b> Plan a collaborative DOK 3 task: reasoning, evidence, more than one defensible answer.</li>
+    <li><b>Build toward self-direction (Tier 7).</b> Over a unit, add an extended task where students set goals, choose strategies, and judge their own work.</li>
+  </ol></div>
+  <div class="card"><h3>Keep in mind</h3>
+    <div class="note"><b>Bloom's and DOK measure different things.</b>Bloom's names the type of thinking; DOK names how complex the task is. "Explain" can be DOK 1 or DOK 3. Judge the task, not the verb.</div>
+    <div class="note"><b>Tiers 1–3 are conditions, not cognitive levels.</b>Routines, relationships and clarity don't map to a Bloom's level. They make every level possible, especially the higher ones.</div>
+    <div class="note"><b>It isn't a daily ladder.</b>Lessons move up and down. A DOK 4 task usually spans days or weeks, and not every lesson needs one.</div>
+    <div class="note"><b>Higher levels are for every student.</b>Scaffold all learners up to Analyze, Evaluate and Create rather than saving them for the "advanced" group.</div>
+  </div>
+</div>
+<div class="src">Sources: Anderson &amp; Krathwohl (2001), revised Bloom's Taxonomy · Webb (1997, 2002), Depth of Knowledge · Hess (2009), Cognitive Rigor Matrix</div>
+</div>
+<script>
+const B=["Rem","Und","App","Ana","Eva","Cre"];
+const rows=[
+ {n:7,t:"SELF-DIRECTED LEARNERS",fill:"#F4BE2E",ink:"#0F2346",role:"Student-owned",
+  b:[4,5],bl:"Evaluate · Create",bl2:"plus metacognitive knowledge: knowing how one learns",
+  d:[3,4],dl:"DOK 4 · Extended Thinking",dl2:"Builds on DOK 3; investigation and synthesis over time",
+  p:"Design an extended, open task where students choose the question, resources and product. Build in checkpoints for goal-setting, progress tracking and self-assessment against criteria.",
+  s:"Design an investigation; set and track a learning goal; critique their own draft against success criteria and revise.",
+  st:["What do I still need to learn?","Which strategy worked, and why?","How will I show what I know?"]},
+ {n:6,t:"STUDENT VOICE, CHOICE & COLLABORATION",fill:"#C99A1E",ink:"#0F2346",role:"Shared ownership",
+  b:[3,4],bl:"Analyze · Evaluate",bl2:"Compare, critique, justify",
+  d:[3,3],dl:"DOK 3 · Strategic Thinking",dl2:"Reasoning, evidence, more than one answer",
+  p:"Plan a discussion or team task with no single right answer that requires evidence. Offer a meaningful choice of approach or product, and assign roles so every voice counts.",
+  s:"Debate a claim using evidence; compare two solutions and defend the stronger one; give peer feedback using the criteria.",
+  st:["What evidence supports…?","How would you justify…?","Is there another way…?"]},
+ {n:5,t:"FORMATIVE ASSESSMENT & FEEDBACK",fill:"#3A9A55",ink:"#fff",role:"Checks at every level",
+  b:[1,3],bl:"Understand · Apply · Analyze",bl2:"Check thinking, not just recall",
+  d:[1,3],dl:"DOK 1 → 3",dl2:"Match the check to the target",
+  p:"Write hinge questions and exit tickets at the lesson's target level. Plan your feedback move for each likely misconception before the lesson.",
+  s:"Find and explain the error in a worked example; answer on mini-whiteboards; complete an exit ticket at the target DOK.",
+  st:["Why is this answer wrong?","Which example fits, and why?","Show me another way."]},
+ {n:4,t:"ACTIVE, EXPLICIT INSTRUCTION",fill:"#178F86",ink:"#fff",role:"Teacher-led → guided",
+  b:[0,2],bl:"Remember · Understand · Apply",bl2:"Build the knowledge base",
+  d:[1,2],dl:"DOK 1–2 · Recall & Skills",dl2:"Fluency before strategy",
+  p:"Model the skill with a think-aloud, then guide practice where every student responds. Fade support from I do → we do → you do together → you do alone.",
+  s:"Recall key facts and vocabulary; summarize; solve routine problems; sort and classify examples.",
+  st:["What is…?","Explain in your own words.","Use the steps to…"]},
+ {n:3,t:"CLARITY & HIGH EXPECTATIONS",fill:"#126E82",ink:"#fff",role:"Set the target",
+  b:null,bl:"Name the target level",bl2:"From the standard's verb and content",
+  d:null,dl:"Set the target DOK",dl2:"For the lesson's final task",
+  p:"Unpack the standard. Write success criteria at the target Bloom's and DOK level, and plan a path up to it for every student, not just some.",
+  s:"State the learning goal and success criteria in their own words, and say how close they are to reaching them.",
+  st:["What are we learning?","How will we know we've got it?"]},
+ {n:2,t:"RELATIONSHIPS & A SAFE CLIMATE",fill:"#17406B",ink:"#fff",role:"Condition for risk",
+  b:null,bl:"Enables every level",bl2:"Students attempt Evaluate and Create only when it feels safe to be wrong",
+  d:null,dl:"Essential for DOK 3–4",dl2:"Open tasks mean visible struggle",
+  p:"Plan norms for disagreeing respectfully, praising reasoning over speed, and treating mistakes as information.",
+  s:"Take intellectual risks, share unfinished thinking, and revise their ideas in front of peers.",
+  st:["I agree / disagree with __ because…","I'm not sure yet, but…"]},
+ {n:1,t:"ROUTINES & PROCEDURES",fill:"#0F2346",ink:"#fff",role:"Condition for focus",
+  b:null,bl:"Enables every level",bl2:"Automatic routines free working memory for thinking",
+  d:null,dl:"Frees time for complexity",dl2:"Less management, more thinking",
+  p:"Teach and rehearse the routines complex tasks depend on: turn-and-talk, group roles, materials and transitions.",
+  s:"Move into groups, run a discussion protocol, and find resources without teacher direction.",
+  st:["Partner A shares, Partner B paraphrases…"]},
+];
+const g=document.getElementById('grid');
+const W1=176,W7=246; // obelisk top / bottom widths inside 250px col (tier 7 top .. tier 1 bottom)
+rows.forEach((r,i)=>{
+  const k=i, top=W1+(W7-W1)*k/7, bot=W1+(W7-W1)*(k+1)/7, it=(250-top)/2, ib=(250-bot)/2;
+  const clip=`polygon(${it}px 0, ${250-it}px 0, ${250-ib}px 100%, ${ib}px 100%)`;
+  const ob=`<div class="cell ob"><div class="blk" style="background:${r.fill};color:${r.ink};clip-path:${clip}"><div class="n">TIER ${r.n}</div><div class="tt">${r.t}</div><div class="role">${r.role}</div></div></div>`;
+  const bb=r.b?`<div class="bars">${B.map((_,j)=>`<i style="${j>=r.b[0]&&j<=r.b[1]?`background:${r.n>=6?'#D9A21B':r.fill}`:''}"></i>`).join('')}</div><div class="blabels">${B.map(x=>`<span>${x}</span>`).join('')}</div>`
+              :`<div class="bars dash">${B.map(()=>'<i></i>').join('')}</div><div class="blabels">${B.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  const db=r.d?`<div class="bars">${[1,2,3,4].map(j=>`<i style="${j>=r.d[0]&&j<=r.d[1]?`background:${r.n>=6?'#D9A21B':r.fill}`:''}"></i>`).join('')}</div><div class="dlabels">${[1,2,3,4].map(x=>`<span>${x}</span>`).join('')}</div>`
+              :`<div class="bars dash">${[1,2,3,4].map(()=>'<i></i>').join('')}</div><div class="dlabels">${[1,2,3,4].map(x=>`<span>${x}</span>`).join('')}</div>`;
+  g.insertAdjacentHTML('beforeend', ob+
+   `<div class="cell">${bb}<div class="lv">${r.bl}</div><div class="lv2">${r.bl2}</div></div>`+
+   `<div class="cell">${db}<div class="lv" style="font-size:18px">${r.dl}</div><div class="lv2">${r.dl2}</div></div>`+
+   `<div class="cell plan">${r.p}</div>`+
+   `<div class="cell stu">${r.s}<div class="stems">${r.st.map(x=>`<span>“${x}”</span>`).join('')}</div></div>`);
+});
+</script></body></html>

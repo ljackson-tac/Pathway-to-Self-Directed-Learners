@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pathway to Self-Directed Learners</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1500px;height:2010px;background:#F7F9FC;font-family:Inter,"Liberation Sans",sans-serif;color:#0F2346;position:relative;overflow:hidden}
+  .bgdots{position:absolute;inset:0;background-image:radial-gradient(#dfe6ef 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.55}
+  header{position:absolute;top:56px;left:0;right:0;text-align:center}
+  .eyebrow{font-size:18px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#1A9A8C}
+  h1{font-family:"Inter Display",Inter,sans-serif;font-size:58px;font-weight:800;letter-spacing:-.015em;margin-top:10px;color:#0F2346}
+  h1 span{color:#D9A21B}
+  .rule{width:120px;height:6px;border-radius:3px;margin:20px auto 0;background:linear-gradient(90deg,#0F2346,#126E82,#3FA45B,#F6C23E)}
+  .tier{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .tier .t{text-wrap:balance;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:26px;letter-spacing:.04em;line-height:1.1}
+  .tier .s{text-wrap:balance;font-size:18.5px;font-weight:500;line-height:1.35;margin-top:7px}
+  .tier .c{font-size:14.5px;font-style:italic;font-weight:500;margin-top:6px;opacity:.8}
+  .num{position:absolute;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:15px;letter-spacing:.12em;opacity:.55}
+  .tag{position:absolute;display:flex;align-items:center;gap:10px;transform:translateY(-50%)}
+  .pill{background:#fff;border:2px solid currentColor;border-radius:999px;padding:7px 14px;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 2px 6px rgba(15,35,70,.08);text-align:center;line-height:1.15}
+  .pill small{display:block;font-size:11.5px;font-weight:600;opacity:.8}
+  .pill b{font-size:10.5px;letter-spacing:.14em;display:block;opacity:.7;font-weight:700}
+  .conn{width:22px;height:2px;background:currentColor;opacity:.6}
+  .caption{position:absolute;left:0;right:0;text-align:center;font-size:26px;font-weight:700;font-style:italic;color:#0F2346}
+  .caption::before,.caption::after{content:"";display:inline-block;width:40px;height:2px;background:#F4BE2E;vertical-align:middle;margin:0 18px;opacity:.8}
+  .legend{position:absolute;left:0;right:0;text-align:center;font-size:15px;color:#5a6b82}
+  .legend em{font-style:normal;font-weight:700;color:#0F2346}
+</style></head>
+<body>
+<div class="bgdots"></div>
+<header>
+  <div class="eyebrow">A Framework for Classroom Practice</div>
+  <h1>The Pathway to <span>Self-Directed Learners</span></h1>
+  <div class="rule"></div>
+</header>
+<svg id="svg" width="1500" height="2010" style="position:absolute;inset:0"></svg>
+<div id="layer"></div>
+<script>
+const tiers = [
+ {t:"ROUTINES & PROCEDURES", s:"Teach, rehearse, reinforce. Predictable structures free the brain to learn.", c:"Harry & Rosemary Wong · Marzano · Lemov", d:"2c / 2d", fill:"#0F2346", ink:"#fff"},
+ {t:"RELATIONSHIPS & A SAFE CLIMATE", s:"Respect, rapport, and belonging. Students take risks when they feel safe.", c:"Marzano · Hattie · Rita Pierson", d:"2a", fill:"#17406B", ink:"#fff"},
+ {t:"CLARITY & HIGH EXPECTATIONS", s:"Clear learning targets and success criteria. Every student knows the goal and believes they can reach it.", c:"Hattie · Rosenshine", d:"1c / 2b", fill:"#126E82", ink:"#fff"},
+ {t:"ACTIVE, EXPLICIT INSTRUCTION", s:"Model, guide, check. I do, we do, you do together, you do alone. Every student responds, not just volunteers.", c:"Rosenshine · Fisher & Frey · Lemov", d:"3a / 3c", fill:"#178F86", ink:"#fff"},
+ {t:"FORMATIVE ASSESSMENT & FEEDBACK", s:"Check for understanding constantly; feedback moves learning forward.", c:"Dylan Wiliam · Hattie & Timperley", d:"3d", fill:"#3A9A55", ink:"#fff"},
+ {t:"STUDENT VOICE, CHOICE & COLLABORATION", s:"Discussion, peer learning, and meaningful choices build ownership and motivation.", c:"Deci & Ryan · Kagan · Danielson", d:"3b / 3c", fill:"#C99A1E", ink:"#0F2346"},
+ {t:"SELF-DIRECTED LEARNERS", s:"Students diagnose their needs, set goals, choose strategies, and judge their progress, seeking feedback from teachers, mentors, and peers along the way.", c:"Knowles · Zimmerman · metacognition research", h:196, fs:17.5, d:"3c / 3d", note:"student self-assessment", fill:"#F4BE2E", ink:"#0F2346"},
+];
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById('svg'), layer=document.getElementById('layer');
+const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const PW=1500, CX=740, BASE=1806, H=186, G=6, W0=800, WT=560;
+const HS=tiers.map(t=>t.h||H), YB=HS.map((h,i)=>BASE-HS.slice(0,i).reduce((a,b)=>a+b+G,0));
+const stack=HS.reduce((a,b)=>a+b)+6*G, slope=(W0-WT)/2/stack;
+const half=y=>W0/2 - slope*(BASE-y);
+
+const defs=el('defs',{});
+const glow=el('radialGradient',{id:'glow'},defs);
+el('stop',{offset:'0','stop-color':'#FFE27A','stop-opacity':'.95'},glow);
+el('stop',{offset:'.45','stop-color':'#FFD24D','stop-opacity':'.35'},glow);
+el('stop',{offset:'1','stop-color':'#FFD24D','stop-opacity':'0'},glow);
+const arr=el('linearGradient',{id:'arr',x1:0,y1:1,x2:0,y2:0},defs);
+[["0","#0F2346"],[".35","#126E82"],[".65","#3A9A55"],["1","#F4BE2E"]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},arr));
+const sh=el('filter',{id:'sh',x:'-10%',y:'-10%',width:'120%',height:'130%'},defs);
+el('feDropShadow',{dx:0,dy:5,stdDeviation:7,'flood-color':'#0F2346','flood-opacity':'.18'},sh);
+const quad=(x1,x2,x3,x4,yb,yt)=>`M${x1},${yb} L${x2},${yb} L${x3},${yt} L${x4},${yt} Z`;
+
+// plinth (two stepped slabs) with engraved caption
+const P1=BASE+G, P1h=74, P1w=W0+120, P2=P1+P1h, P2h=30, P2w=W0+230;
+el('ellipse',{cx:CX,cy:P2+P2h+6,rx:P2w/2+30,ry:14,fill:'#0F2346',opacity:.08});
+el('rect',{x:CX-P2w/2,y:P2,width:P2w,height:P2h,rx:3,fill:'#0A1A36',filter:'url(#sh)'});
+el('rect',{x:CX-P1w/2,y:P1,width:P1w,height:P1h,rx:3,fill:'#0B1C3B',filter:'url(#sh)'});
+el('rect',{x:CX-P1w/2,y:P1,width:P1w,height:4,fill:'#fff',opacity:.12});
+const cap1=document.createElement('div');cap1.className='caption';
+Object.assign(cap1.style,{left:(CX-P1w/2)+'px',width:P1w+'px',right:'auto',top:(P1+22)+'px',color:'#FFE08A',fontSize:'23px'});
+cap1.textContent='Without the foundation, nothing above it stands.';layer.appendChild(cap1);
+
+tiers.forEach((tr,i)=>{
+  const Hi=HS[i], yb=YB[i], yt=yb-Hi, hb=half(yb), ht=half(yt);
+  el('path',{d:quad(CX-hb,CX+hb,CX+ht,CX-ht,yb,yt),fill:tr.fill,filter:'url(#sh)'});
+  // right-hand shaded face for a carved-stone feel
+  el('path',{d:quad(CX+hb*0.80,CX+hb,CX+ht,CX+ht*0.80,yb,yt),fill:'#000',opacity:.10});
+  el('path',{d:quad(CX-ht,CX+ht,CX+ht+slope*4,CX-ht-slope*4,yt,yt+4),fill:'#fff',opacity:.18});
+  const pad=slope*Hi+34;
+  const d=document.createElement('div');d.className='tier';
+  Object.assign(d.style,{left:(CX-hb+pad)+'px',width:(2*hb-2*pad)+'px',top:yt+'px',height:Hi+'px',color:tr.ink});
+  d.innerHTML=`<div class="t">${tr.t}</div><div class="s"${tr.fs?` style="font-size:${tr.fs}px"`:''}>${tr.s}</div><div class="c">${tr.c}</div>`;
+  layer.appendChild(d);
+  const ym=yt+Hi/2, xl=CX-half(ym);
+  const tg=document.createElement('div');tg.className='tag';
+  Object.assign(tg.style,{right:(PW-xl+6)+'px',top:ym+'px',color:i>=5?'#9A7410':tr.fill});
+  tg.innerHTML=`<div class="pill"><b>TIER ${i+1} · DANIELSON</b>${tr.d}${tr.note?`<small>${tr.note}</small>`:''}</div><div class="conn"></div>`;
+  layer.appendChild(tg);
+});
+// pyramidion: two-faced gold cap with star
+const ytop=YB[6]-HS[6], capB=ytop-G, capH=150, hc=half(ytop), apex=capB-capH, split=CX+hc*0.18;
+el('circle',{cx:CX,cy:apex,r:150,fill:'url(#glow)'});
+el('path',{d:`M${CX-hc},${capB} L${CX+hc},${capB} L${CX},${apex} Z`,fill:'#F6C23E',filter:'url(#sh)'});
+el('path',{d:`M${split},${capB} L${CX+hc},${capB} L${CX},${apex} Z`,fill:'#D9A21B'});
+el('path',{d:`M${CX-hc},${capB} L${split},${capB} L${CX},${apex} Z`,fill:'#FFE08A',opacity:.55});
+const star=(cx,cy,R,r)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:R;p+=(k?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+el('path',{d:star(CX,apex-10,34,14),fill:'#fff',stroke:'#F4BE2E','stroke-width':3,'stroke-linejoin':'round'});
+[[CX-74,apex-46,7],[CX+82,apex-32,5],[CX+52,apex-78,4]].forEach(([x,y,s])=>el('path',{d:star(x,y,s*2,s*0.6),fill:'#F4BE2E'}));
+
+// right arrow
+const AX=CX+W0/2+120, Ay1=BASE, Ay2=apex;
+el('rect',{x:AX-7,y:Ay2+30,width:14,height:Ay1-Ay2-30,rx:7,fill:'url(#arr)'});
+el('path',{d:`M${AX-26},${Ay2+40} L${AX},${Ay2} L${AX+26},${Ay2+40} Z`,fill:'#F4BE2E'});
+const lab=el('text',{x:0,y:0,transform:`translate(${AX+50},${(Ay1+Ay2)/2+15}) rotate(-90)`,'text-anchor':'middle','font-family':'Inter Display, Inter, sans-serif','font-weight':800,'font-size':26,'letter-spacing':'.06em',fill:'#0F2346'});
+lab.textContent='TEACHER-DIRECTED  →  STUDENT-OWNED';
+const end=(y,t,c)=>{const e=el('text',{x:AX,y,'text-anchor':'middle','font-family':'Inter, sans-serif','font-weight':700,'font-size':14,'letter-spacing':'.12em',fill:c});e.textContent=t};
+end(Ay1+30,'TEACHER','#0F2346');end(Ay2-16,'STUDENT','#B5870F');
+
+const lg=document.createElement('div');lg.className='legend';lg.style.top=(P2+P2h+44)+'px';
+lg.innerHTML='Left tags show the aligned <em>Danielson Framework for Teaching</em> components &nbsp;·&nbsp; Build from the bottom up';layer.appendChild(lg);
+</script>
+</body></html>
