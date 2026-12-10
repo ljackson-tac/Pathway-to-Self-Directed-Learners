@@ -13,7 +13,18 @@ h1{font-family:"Inter Display",Inter,sans-serif;font-size:50px;font-weight:800;l
 h1 span{color:#D9A21B}
 .sub{font-size:19px;color:var(--muted);margin-top:8px}
 .rule{width:110px;height:5px;border-radius:3px;margin:16px auto 0;background:linear-gradient(90deg,#0F2346,#126E82,#3FA45B,#F6C23E)}
-.grid{display:grid;grid-template-columns:250px 250px 190px 1fr 1fr;column-gap:22px;margin-top:26px}
+.grid{display:grid;grid-template-columns:112px 230px 218px 164px 1fr 1fr 54px;column-gap:16px;margin-top:26px;position:relative}
+.dcell{display:flex;align-items:center;justify-content:flex-end;height:196px;margin-right:-16px}
+.dpill{background:#fff;border:2px solid currentColor;border-radius:999px;padding:6px 8px;text-align:center;line-height:1.15;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 2px 6px rgba(15,35,70,.08)}
+.dpill b{display:block;font-size:9px;letter-spacing:.12em;opacity:.75}
+.dpill small{display:block;font-size:9px;font-weight:600;opacity:.85;white-space:normal;line-height:1.15;margin-top:2px}
+.dconn{width:14px;height:2px;background:currentColor;opacity:.6;flex:none}
+.acell{height:196px}
+.cont{position:absolute;width:54px;pointer-events:none}
+.cont .bar{position:absolute;left:20px;width:14px;border-radius:7px;background:linear-gradient(to top,#0F2346,#126E82 35%,#3A9A55 65%,#F4BE2E)}
+.cont .head{position:absolute;left:7px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:36px solid #F4BE2E}
+.cont .lbl{position:absolute;left:27px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:.06em;color:#0F2346;background:#F7F9FC;padding:6px 12px}
+.cont .end{position:absolute;left:27px;transform:translateX(-50%);font-size:10.5px;font-weight:800;letter-spacing:.12em}
 .hd{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);align-self:end;padding-bottom:10px;border-bottom:2px solid var(--line)}
 .capcell{height:84px;position:relative;display:flex;align-items:flex-end;justify-content:center}
 .row{display:contents}
@@ -33,9 +44,9 @@ h1 span{color:#D9A21B}
 .blabels span{flex:1;text-align:center}
 .dlabels{display:flex;gap:4px;font-size:10px;font-weight:700;color:#8a98ab;margin-top:-6px;margin-bottom:8px}
 .dlabels span{flex:1;text-align:center}
-.plan{font-size:15.5px;line-height:1.45}
+.plan{font-size:15px;line-height:1.42}
 .plan b{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
-.stu{font-size:15px;line-height:1.42}
+.stu{font-size:14.5px;line-height:1.4}
 .stems{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 .stems span{font-size:13px;font-style:italic;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:#33475f}
 .bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:30px}
@@ -58,13 +69,15 @@ ol.steps li:nth-child(2)::before{background:#17406B}ol.steps li:nth-child(3)::be
   <div class="rule"></div>
 </header>
 <div class="grid" id="grid">
-  <div class="capcell"><svg width="250" height="84" viewBox="0 0 250 84"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD24D" stop-opacity="0"/></radialGradient></defs>
+  <div class="hd">DANIELSON</div>
+  <div class="capcell"><svg width="230" height="77" viewBox="0 0 250 84"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD24D" stop-opacity="0"/></radialGradient></defs>
     <circle cx="125" cy="22" r="40" fill="url(#g)"/><path d="M33,84 L217,84 L125,22 Z" fill="#F6C23E"/><path d="M142,84 L217,84 L125,22 Z" fill="#D9A21B"/>
     <path d="M125,4 L130,15 L142,16 L133,24 L136,36 L125,30 L114,36 L117,24 L108,16 L120,15 Z" fill="#fff" stroke="#F4BE2E" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
   <div class="hd">BLOOM'S TAXONOMY (REVISED)</div>
   <div class="hd">WEBB'S DOK</div>
   <div class="hd">TEACHER PLANNING MOVE</div>
   <div class="hd">WHAT STUDENTS DO · QUESTION STEMS</div>
+  <div class="hd"></div>
 </div>
 <div class="bottom">
   <div class="card"><h3>Plan a lesson or unit with the obelisk</h3>
@@ -88,43 +101,43 @@ ol.steps li:nth-child(2)::before{background:#17406B}ol.steps li:nth-child(3)::be
 <script>
 const B=["Rem","Und","App","Ana","Eva","Cre"];
 const rows=[
- {n:7,t:"SELF-DIRECTED LEARNERS",fill:"#F4BE2E",ink:"#0F2346",role:"Student-owned",
+ {n:7,dn:"3c / 3d",note:"student self-assessment",t:"SELF-DIRECTED LEARNERS",fill:"#F4BE2E",ink:"#0F2346",role:"Student-owned",
   b:[4,5],bl:"Evaluate · Create",bl2:"plus metacognitive knowledge: knowing how one learns",
   d:[3,4],dl:"DOK 4 · Extended Thinking",dl2:"Builds on DOK 3; investigation and synthesis over time",
   p:"Design an extended, open task where students choose the question, resources and product. Build in checkpoints for goal-setting, progress tracking and self-assessment against criteria.",
   s:"Design an investigation; set and track a learning goal; critique their own draft against success criteria and revise.",
   st:["What do I still need to learn?","Which strategy worked, and why?","How will I show what I know?"]},
- {n:6,t:"STUDENT VOICE, CHOICE & COLLABORATION",fill:"#C99A1E",ink:"#0F2346",role:"Shared ownership",
+ {n:6,dn:"3b / 3c",t:"STUDENT VOICE, CHOICE & COLLABORATION",fill:"#C99A1E",ink:"#0F2346",role:"Shared ownership",
   b:[3,4],bl:"Analyze · Evaluate",bl2:"Compare, critique, justify",
   d:[3,3],dl:"DOK 3 · Strategic Thinking",dl2:"Reasoning, evidence, more than one answer",
   p:"Plan a discussion or team task with no single right answer that requires evidence. Offer a meaningful choice of approach or product, and assign roles so every voice counts.",
   s:"Debate a claim using evidence; compare two solutions and defend the stronger one; give peer feedback using the criteria.",
   st:["What evidence supports…?","How would you justify…?","Is there another way…?"]},
- {n:5,t:"FORMATIVE ASSESSMENT & FEEDBACK",fill:"#3A9A55",ink:"#fff",role:"Checks at every level",
+ {n:5,dn:"3d",t:"FORMATIVE ASSESSMENT & FEEDBACK",fill:"#3A9A55",ink:"#fff",role:"Checks at every level",
   b:[1,3],bl:"Understand · Apply · Analyze",bl2:"Check thinking, not just recall",
   d:[1,3],dl:"DOK 1 → 3",dl2:"Match the check to the target",
   p:"Write hinge questions and exit tickets at the lesson's target level. Plan your feedback move for each likely misconception before the lesson.",
   s:"Find and explain the error in a worked example; answer on mini-whiteboards; complete an exit ticket at the target DOK.",
   st:["Why is this answer wrong?","Which example fits, and why?","Show me another way."]},
- {n:4,t:"ACTIVE, EXPLICIT INSTRUCTION",fill:"#178F86",ink:"#fff",role:"Teacher-led → guided",
+ {n:4,dn:"3a / 3c",t:"ACTIVE, EXPLICIT INSTRUCTION",fill:"#178F86",ink:"#fff",role:"Teacher-led → guided",
   b:[0,2],bl:"Remember · Understand · Apply",bl2:"Build the knowledge base",
   d:[1,2],dl:"DOK 1–2 · Recall & Skills",dl2:"Fluency before strategy",
   p:"Model the skill with a think-aloud, then guide practice where every student responds. Fade support from I do → we do → you do together → you do alone.",
   s:"Recall key facts and vocabulary; summarize; solve routine problems; sort and classify examples.",
   st:["What is…?","Explain in your own words.","Use the steps to…"]},
- {n:3,t:"CLARITY & HIGH EXPECTATIONS",fill:"#126E82",ink:"#fff",role:"Set the target",
+ {n:3,dn:"1c / 2b",t:"CLARITY & HIGH EXPECTATIONS",fill:"#126E82",ink:"#fff",role:"Set the target",
   b:null,bl:"Name the target level",bl2:"From the standard's verb and content",
   d:null,dl:"Set the target DOK",dl2:"For the lesson's final task",
   p:"Unpack the standard. Write success criteria at the target Bloom's and DOK level, and plan a path up to it for every student, not just some.",
   s:"State the learning goal and success criteria in their own words, and say how close they are to reaching them.",
   st:["What are we learning?","How will we know we've got it?"]},
- {n:2,t:"RELATIONSHIPS & A SAFE CLIMATE",fill:"#17406B",ink:"#fff",role:"Condition for risk",
+ {n:2,dn:"2a",t:"RELATIONSHIPS & A SAFE CLIMATE",fill:"#17406B",ink:"#fff",role:"Condition for risk",
   b:null,bl:"Enables every level",bl2:"Students attempt Evaluate and Create only when it feels safe to be wrong",
   d:null,dl:"Essential for DOK 3–4",dl2:"Open tasks mean visible struggle",
   p:"Plan norms for disagreeing respectfully, praising reasoning over speed, and treating mistakes as information.",
   s:"Take intellectual risks, share unfinished thinking, and revise their ideas in front of peers.",
   st:["I agree / disagree with __ because…","I'm not sure yet, but…"]},
- {n:1,t:"ROUTINES & PROCEDURES",fill:"#0F2346",ink:"#fff",role:"Condition for focus",
+ {n:1,dn:"2c / 2d",t:"ROUTINES & PROCEDURES",fill:"#0F2346",ink:"#fff",role:"Condition for focus",
   b:null,bl:"Enables every level",bl2:"Automatic routines free working memory for thinking",
   d:null,dl:"Frees time for complexity",dl2:"Less management, more thinking",
   p:"Teach and rehearse the routines complex tasks depend on: turn-and-talk, group roles, materials and transitions.",
@@ -132,19 +145,26 @@ const rows=[
   st:["Partner A shares, Partner B paraphrases…"]},
 ];
 const g=document.getElementById('grid');
-const W1=176,W7=246; // obelisk top / bottom widths inside 250px col (tier 7 top .. tier 1 bottom)
+const W1=162,W7=226; // obelisk top / bottom widths inside 250px col (tier 7 top .. tier 1 bottom)
 rows.forEach((r,i)=>{
-  const k=i, top=W1+(W7-W1)*k/7, bot=W1+(W7-W1)*(k+1)/7, it=(250-top)/2, ib=(250-bot)/2;
-  const clip=`polygon(${it}px 0, ${250-it}px 0, ${250-ib}px 100%, ${ib}px 100%)`;
+  const k=i, top=W1+(W7-W1)*k/7, bot=W1+(W7-W1)*(k+1)/7, it=(230-top)/2, ib=(230-bot)/2;
+  const clip=`polygon(${it}px 0, ${230-it}px 0, ${230-ib}px 100%, ${ib}px 100%)`;
   const ob=`<div class="cell ob"><div class="blk" style="background:${r.fill};color:${r.ink};clip-path:${clip}"><div class="n">TIER ${r.n}</div><div class="tt">${r.t}</div><div class="role">${r.role}</div></div></div>`;
   const bb=r.b?`<div class="bars">${B.map((_,j)=>`<i style="${j>=r.b[0]&&j<=r.b[1]?`background:${r.n>=6?'#D9A21B':r.fill}`:''}"></i>`).join('')}</div><div class="blabels">${B.map(x=>`<span>${x}</span>`).join('')}</div>`
               :`<div class="bars dash">${B.map(()=>'<i></i>').join('')}</div><div class="blabels">${B.map(x=>`<span>${x}</span>`).join('')}</div>`;
   const db=r.d?`<div class="bars">${[1,2,3,4].map(j=>`<i style="${j>=r.d[0]&&j<=r.d[1]?`background:${r.n>=6?'#D9A21B':r.fill}`:''}"></i>`).join('')}</div><div class="dlabels">${[1,2,3,4].map(x=>`<span>${x}</span>`).join('')}</div>`
               :`<div class="bars dash">${[1,2,3,4].map(()=>'<i></i>').join('')}</div><div class="dlabels">${[1,2,3,4].map(x=>`<span>${x}</span>`).join('')}</div>`;
-  g.insertAdjacentHTML('beforeend', ob+
+  const pc=r.n>=6?'#9A7410':r.fill;
+  g.insertAdjacentHTML('beforeend', `<div class="dcell" style="color:${pc}"><div class="dpill"><b>DANIELSON</b>${r.dn}${r.note?`<small>${r.note}</small>`:''}</div><div class="dconn"></div></div>`+ob+
    `<div class="cell">${bb}<div class="lv">${r.bl}</div><div class="lv2">${r.bl2}</div></div>`+
    `<div class="cell">${db}<div class="lv" style="font-size:18px">${r.dl}</div><div class="lv2">${r.dl2}</div></div>`+
    `<div class="cell plan">${r.p}</div>`+
-   `<div class="cell stu">${r.s}<div class="stems">${r.st.map(x=>`<span>“${x}”</span>`).join('')}</div></div>`);
+   `<div class="cell stu">${r.s}<div class="stems">${r.st.map(x=>`<span>“${x}”</span>`).join('')}</div></div>`+`<div class="acell"></div>`);
 });
+{const ac=[...g.querySelectorAll('.acell')], gr=g.getBoundingClientRect(), a=ac[0].getBoundingClientRect(), z=ac[ac.length-1].getBoundingClientRect();
+ const top=a.top-gr.top+22, bot=z.bottom-gr.top-30, c=document.createElement('div'); c.className='cont';
+ Object.assign(c.style,{left:(a.left-gr.left)+'px',top:'0px',height:'100%'});
+ c.innerHTML=`<div class="end" style="top:${top-20}px;color:#B5870F">STUDENT</div><div class="head" style="top:${top}px"></div><div class="bar" style="top:${top+30}px;height:${bot-top-30}px"></div>`+
+  `<div class="lbl" style="top:${(top+bot)/2}px">TEACHER-DIRECTED  →  STUDENT-OWNED</div><div class="end" style="top:${bot+8}px">TEACHER</div>`;
+ g.appendChild(c);}
 </script></body></html>
