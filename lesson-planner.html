@@ -16,7 +16,18 @@ h1 span{color:#D9A21B}
 .f{display:flex;align-items:flex-end;gap:10px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
 .f i{flex:1;border-bottom:1.5px solid #9fb0c6;height:30px}
 .span3{grid-column:1/-1}.span2{grid-column:span 2}
-.grid{display:grid;grid-template-columns:232px 240px 150px 1fr 1fr;column-gap:20px;margin-top:22px}
+.grid{display:grid;grid-template-columns:112px 232px 214px 128px 1fr 1fr 54px;column-gap:16px;margin-top:22px;position:relative}
+.dcell{display:flex;align-items:center;justify-content:flex-end;height:200px;margin-right:-16px}
+.dpill{background:#fff;border:2px solid currentColor;border-radius:999px;padding:6px 8px;text-align:center;line-height:1.15;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 2px 6px rgba(15,35,70,.08)}
+.dpill b{display:block;font-size:9px;letter-spacing:.12em;opacity:.75}
+.dpill small{display:block;font-size:9px;font-weight:600;opacity:.85;white-space:normal;line-height:1.15;margin-top:2px}
+.dconn{width:14px;height:2px;background:currentColor;opacity:.6;flex:none}
+.acell{height:200px}
+.cont{position:absolute;width:54px;pointer-events:none}
+.cont .bar{position:absolute;left:20px;width:14px;border-radius:7px;background:linear-gradient(to top,#0F2346,#126E82 35%,#3A9A55 65%,#F4BE2E)}
+.cont .head{position:absolute;left:7px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:36px solid #F4BE2E}
+.cont .lbl{position:absolute;left:27px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:.06em;color:#0F2346;background:#fff;padding:6px 12px}
+.cont .end{position:absolute;left:27px;transform:translateX(-50%);font-size:10.5px;font-weight:800;letter-spacing:.12em}
 .hd{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--muted);align-self:end;padding-bottom:8px;border-bottom:2px solid var(--line)}
 .capcell{height:66px;display:flex;align-items:flex-end;justify-content:center}
 .cell{border-bottom:1px solid var(--line);height:200px;padding:12px 0;display:flex;flex-direction:column}
@@ -27,9 +38,9 @@ h1 span{color:#D9A21B}
 .blk .step{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.22)}
 .blk.dark .step{background:rgba(15,35,70,.14)}
 .lab{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
-.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 8px}
+.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 6px}
 .boxes.dok{grid-template-columns:1fr}
-.bx{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600}
+.bx{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
 .bx::before{content:"";width:17px;height:17px;border:1.8px solid #8b9bb0;border-radius:4px;flex:none}
 .target .bx::before{border-radius:50%;border-color:#126E82;border-width:2.2px}
 .target .lab{color:#126E82}
@@ -58,12 +69,14 @@ h1 span{color:#D9A21B}
   <div class="f span3">FINAL TASK / PRODUCT<i></i></div>
 </div>
 <div class="grid" id="grid">
+  <div class="hd">DANIELSON</div>
   <div class="capcell"><svg width="232" height="66" viewBox="0 0 232 66"><path d="M42,66 L190,66 L116,16 Z" fill="#F6C23E"/><path d="M130,66 L190,66 L116,16 Z" fill="#D9A21B"/>
   <path d="M116,0 L120.5,9.5 L131,10.5 L123,17.5 L125.5,28 L116,22.5 L106.5,28 L109,17.5 L101,10.5 L111.5,9.5 Z" fill="#fff" stroke="#F4BE2E" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
   <div class="hd">BLOOM'S LEVELS (✓)</div>
   <div class="hd">DOK (✓)</div>
   <div class="hd">MY PLAN · TEACHER MOVE</div>
   <div class="hd">STUDENTS WILL · STEMS</div>
+  <div class="hd"></div>
 </div>
 <div class="aftert">After the lesson</div>
 <div class="after">
@@ -75,20 +88,20 @@ h1 span{color:#D9A21B}
 </div>
 <script>
 const rows=[
- {n:7,t:"SELF-DIRECTED LEARNERS",fill:"#F4BE2E",dark:1,step:6,kind:"check",
+ {n:7,dn:"3c / 3d",note:"student self-assessment",t:"SELF-DIRECTED LEARNERS",fill:"#F4BE2E",dark:1,step:6,kind:"check",
   p:"What will students choose, set, or judge for themselves?",s:"Goal-setting or self-assessment prompt:"},
- {n:6,t:"STUDENT VOICE, CHOICE & COLLABORATION",fill:"#C99A1E",dark:1,step:5,kind:"check",
+ {n:6,dn:"3b / 3c",t:"STUDENT VOICE, CHOICE & COLLABORATION",fill:"#C99A1E",dark:1,step:5,kind:"check",
   p:"Collaborative task with more than one defensible answer:",s:"Choice offered, roles, discussion stems:"},
- {n:5,t:"FORMATIVE ASSESSMENT & FEEDBACK",fill:"#3A9A55",step:4,kind:"check",
+ {n:5,dn:"3d",t:"FORMATIVE ASSESSMENT & FEEDBACK",fill:"#3A9A55",step:4,kind:"check",
   p:"Hinge question or exit ticket at the target level:",s:"Likely misconception → my feedback move:"},
- {n:4,t:"ACTIVE, EXPLICIT INSTRUCTION",fill:"#178F86",step:3,kind:"check",
+ {n:4,dn:"3a / 3c",t:"ACTIVE, EXPLICIT INSTRUCTION",fill:"#178F86",step:3,kind:"check",
   p:"What I'll model, and how every student will respond:",s:"Key vocabulary, facts, and skills (DOK 1–2):"},
- {n:3,t:"CLARITY & HIGH EXPECTATIONS",fill:"#126E82",step:1,kind:"target",
+ {n:3,dn:"1c / 2b",t:"CLARITY & HIGH EXPECTATIONS",fill:"#126E82",step:1,kind:"target",
   p:"Learning target, in student-friendly words:",s:"Success criteria (“I can…”):"},
- {n:2,t:"RELATIONSHIPS & A SAFE CLIMATE",fill:"#17406B",step:2,kind:"enable",
+ {n:2,dn:"2a",t:"RELATIONSHIPS & A SAFE CLIMATE",fill:"#17406B",step:2,kind:"enable",
   e1:"Enables every level. Students attempt Evaluate and Create only when it feels safe to be wrong.",e2:"Essential for DOK 3–4.",
   p:"Norm or move that makes risk-taking safe today:",s:"Stems for respectful disagreement:"},
- {n:1,t:"ROUTINES & PROCEDURES",fill:"#0F2346",step:2,kind:"enable",
+ {n:1,dn:"2c / 2d",t:"ROUTINES & PROCEDURES",fill:"#0F2346",step:2,kind:"enable",
   e1:"Enables every level. Automatic routines free working memory for thinking.",e2:"Frees time for complex tasks.",
   p:"Routine this lesson depends on:",s:"When and how I'll teach or rehearse it:"},
 ];
@@ -108,10 +121,19 @@ rows.forEach((r,i)=>{
   }else{
     bl=`<div class="enab">${r.e1}</div>`; dk=`<div class="enab">${r.e2}</div>`;
   }
+  const pc=r.n>=6?'#9A7410':r.fill;
   g.insertAdjacentHTML('beforeend',
+   `<div class="dcell" style="color:${pc}"><div class="dpill"><b>DANIELSON</b>${r.dn}${r.note?`<small>${r.note}</small>`:''}</div><div class="dconn"></div></div>`+
    `<div class="cell ob"><div class="blk ${r.dark?'dark':''}" style="background:${r.fill};color:${ink};clip-path:${clip}"><div class="n">TIER ${r.n}</div><div class="tt">${r.t}</div><div class="step">PLAN STEP ${r.step}</div></div></div>`+
    `<div class="cell">${bl}</div><div class="cell">${dk}</div>`+
    `<div class="cell w"><div class="hint">${r.p}</div><div class="lines"></div></div>`+
-   `<div class="cell w"><div class="hint">${r.s}</div><div class="lines"></div></div>`);
+   `<div class="cell w"><div class="hint">${r.s}</div><div class="lines"></div></div>`+
+   `<div class="acell"></div>`);
 });
+{const ac=[...g.querySelectorAll('.acell')], gr=g.getBoundingClientRect(), a=ac[0].getBoundingClientRect(), z=ac[ac.length-1].getBoundingClientRect();
+ const top=a.top-gr.top+22, bot=z.bottom-gr.top-30, c=document.createElement('div'); c.className='cont';
+ Object.assign(c.style,{left:(a.left-gr.left)+'px',top:'0px',height:'100%'});
+ c.innerHTML=`<div class="end" style="top:${top-20}px;color:#B5870F">STUDENT</div><div class="head" style="top:${top}px"></div><div class="bar" style="top:${top+30}px;height:${bot-top-30}px"></div>`+
+  `<div class="lbl" style="top:${(top+bot)/2}px">TEACHER-DIRECTED  →  STUDENT-OWNED</div><div class="end" style="top:${bot+8}px">TEACHER</div>`;
+ g.appendChild(c);}
 </script></body></html>
