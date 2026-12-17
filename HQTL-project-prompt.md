@@ -1,6 +1,6 @@
 # Prompt: High Quality Teaching and Learning Implementation
 
-*Paste this into a new chat or into the Project instructions. Attach the files from the "pyramid 2" folder (the lighthouse infographic, the Bloom's/DOK planning guide and the blank lesson planner) so the assistant can refer to them.*
+*Paste this into a new chat or into the Project instructions. Attach the files from the "lighthouse" folder (the lighthouse infographic, the Bloom's/DOK planning guide and the blank lesson planner) so the assistant can refer to them.*
 
 ---
 
