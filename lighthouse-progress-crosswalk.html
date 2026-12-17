@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lighthouse ↔ ProGRESS crosswalk</title>
+<style>
+  @page { size: A4 landscape; margin: 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2937; margin: 0; font-size: 8.6pt; line-height: 1.3; }
+  .page { width: 279mm; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1e293b; padding-bottom: 3px; margin-bottom: 5px; }
+  h1 { font-size: 15pt; margin: 0; color: #0f172a; }
+  header .sub { font-size: 8.5pt; color: #475569; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em; color: #475569; padding: 3px 5px; border-bottom: 1.5px solid #94a3b8; }
+  td { padding: 3.5px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  td.tier { border-left: 7px solid var(--c); font-weight: 700; width: 17%; }
+  td.tier small { display: block; font-weight: 400; color: #64748b; }
+  td.codes { font-weight: 700; white-space: nowrap; width: 12%; }
+  td.codes small { display: block; font-weight: 400; color: #64748b; white-space: normal; }
+  td.pdp { color: #64748b; width: 9%; }
+  td.when { width: 15%; }
+  .tag { display: inline-block; font-size: 7.3pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+  .f { background: #dbeafe; color: #1e3a8a; }
+  .o { background: repeating-linear-gradient(45deg,#fef3c7,#fef3c7 3px,#fde68a 3px,#fde68a 6px); color: #78350f; }
+  .r { background: #fef3c7; color: #92400e; }
+  tr.base td { background: #f1f5f9; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 7px; }
+  .box h2 { font-size: 9pt; margin: 0 0 3px; color: #0f172a; }
+  .box ol, .box ul { margin: 0; padding-left: 15px; }
+  .box li { margin-bottom: 1.5px; }
+  .terms td { padding: 1.5px 3px; border: 0; }
+  .terms td:first-child { font-weight: 700; white-space: nowrap; }
+  .tr { font-style: italic; color: #475569; }
+  .lv > div:not([style]) { display: grid; grid-template-columns: 92px 1fr; margin-bottom: 2px; }
+  footer { margin-top: 4px; font-size: 7pt; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Lighthouse ↔ ProGRESS crosswalk</h1>
+  <span class="sub">For observer calibration · read each tier from the bottom up · draft, 14 December 2026</span>
+</header>
+
+<table>
+  <thead>
+    <tr><th>Lighthouse tier</th><th>Look for in the lesson</th><th>ProGRESS</th><th>PDP today</th><th>When to expect it</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="tier" style="--c:#eab308">7 · Self-Directed Learners<small>Students plan, monitor and adjust, and evaluate, and do it well</small></td>
+      <td>Students set a goal. While they work, they check their progress and change their approach if it isn't working. They judge their own work correctly against the success criteria.</td>
+      <td class="codes">2D · 3D · 4B · 1F<small>also 2C, 3C</small></td><td class="pdp">3C · 3D (partial)</td>
+      <td class="when"><span class="tag r">Teacher's choice</span><br>Needed for Distinguished</td></tr>
+    <tr><td class="tier" style="--c:#f59e0b">6 · Student Voice, Choice &amp; Collaboration<small>Shared reasoning</small></td>
+      <td>Questions have more than one answer. Students talk to each other, give reasons and make real choices. Many students take part, not just a few.</td>
+      <td class="codes">3B · 3C<small>also 2B, 1E</small></td><td class="pdp">3B · 3C</td>
+      <td class="when"><span class="tag r">Teacher's choice</span></td></tr>
+    <tr><td class="tier" style="--c:#15803d">5 · Formative Assessment &amp; Feedback<small>Checks at every level</small></td>
+      <td>Checks match the level of the target. The teacher changes the plan because of what the checks show. Feedback tells students their next step.</td>
+      <td class="codes">3D · 3E<small>also 1F</small></td><td class="pdp">3D · 3E</td>
+      <td class="when"><span class="tag r">Teacher's choice</span></td></tr>
+    <tr><td class="tier" style="--c:#0f766e">4 · Active, Explicit Instruction<small>Teacher-led → guided</small></td>
+      <td>The teacher models, then guides practice, then lets students work alone. Explanations are clear and step by step.</td>
+      <td class="codes">3A · 1A<small>also 3C</small></td><td class="pdp">3A · 3C · 1A</td>
+      <td class="when"><span class="tag r">Teacher's choice</span></td></tr>
+    <tr><td class="tier" style="--c:#0369a1">3 · Clarity &amp; High Expectations<small>Set the target</small></td>
+      <td>The learning target is shared. Students can see what success looks like. The lesson checks whether learning took place.</td>
+      <td class="codes">3A · 1C<small>also 2B</small></td><td class="pdp">2B · 3A</td>
+      <td class="when"><span class="tag o">Overlap</span><br>The WHAT every lesson; the HOW is the teacher's choice</td></tr>
+    <tr><td class="tier" style="--c:#2563eb">2 · Relationships &amp; a Safe Climate<small>Condition for risk</small></td>
+      <td>Talk is respectful in all directions. Students try hard things. Mistakes are used for learning. The teacher knows the students.</td>
+      <td class="codes">2A · 1B<small>also 2B</small></td><td class="pdp">2A · 1B</td>
+      <td class="when"><span class="tag f">Every lesson</span></td></tr>
+    <tr><td class="tier" style="--c:#1e3a8a">1 · Routines &amp; Procedures<small>Condition for focus</small></td>
+      <td>Routines run with little teacher talk, and no time is lost. The room works for the task. Students help run the routines.</td>
+      <td class="codes">2C · 2D · 2E</td><td class="pdp">2C · 2D · 2E</td>
+      <td class="when"><span class="tag f">Every lesson</span></td></tr>
+    <tr class="base"><td class="tier" style="--c:#1e293b">Base · Domains 1 &amp; 4<small>Planning · Principled Teaching</small></td>
+      <td>Not observed in the lesson. The teacher shows these with evidence: plans, assessments, records and professional work.</td>
+      <td class="codes">1A–1F · 4A–4F</td><td class="pdp">1A · 1B · 4A–4F</td>
+      <td class="when">Evidence across the year</td></tr>
+  </tbody>
+</table>
+
+<div class="grid">
+  <div class="box">
+    <h2>Rules for observers</h2>
+    <ol>
+      <li>In <b>every lesson</b>, look for Tiers 1–2 and the WHAT of Tier 3.</li>
+      <li>Judge <b>teacher's-choice tiers (4–7) over several visits</b>, not one lesson.</li>
+      <li>If a higher tier is weak, <b>check the tier below it first</b>.</li>
+      <li>Write what you saw: <b>situation → behaviour → impact</b>. Don't guess the teacher's intent.</li>
+      <li>Ask who is doing the work. <b>The more students run their own learning, the higher the level.</b></li>
+    </ol>
+  </div>
+  <div class="box">
+    <h2>Shared words</h2>
+    <table class="terms">
+      <tr><td>learning target</td><td>what students learn today <span class="tr">· öğrenme hedefi</span></td></tr>
+      <tr><td>success criteria</td><td>how students know the work is good</td></tr>
+      <tr><td>formative assessment</td><td>checking learning during the lesson <span class="tr">· biçimlendirici değerlendirme</span></td></tr>
+      <tr><td>self-directed learning</td><td>students plan, monitor and adjust, and evaluate, and do it well</td></tr>
+      <tr><td>teacher's choice</td><td>used when the lesson needs it (was "Responsive")</td></tr>
+    </table>
+  </div>
+  <div class="box lv">
+    <h2>ProGRESS rating levels</h2>
+    <div><b>Distinguished</b>Students take responsibility for their own learning.</div>
+    <div><b>Proficient</b>Meets the standard. This is the floor.</div>
+    <div><b>Basic</b>Understands the idea, but does it unevenly. Needs support.</div>
+    <div><b>Unsatisfactory</b>Below the standard. Help is required.</div>
+    <div style="margin-top:3px;color:#7f1d1d">2 × Basic or 1 × Unsatisfactory on an observation form → Formal Improvement Plan.</div>
+  </div>
+</div>
+
+<footer>
+  <span>Sources: ProGRESS (UAA; Danielson FFT 2022), Tabs 2, 4 and 5 · TAC PDP Appraisal Categories, updated 20 Nov 2023 · TAC Lighthouse</span>
+  <span>Turkish terms are from the PDP. New terms await TAC's translation team.</span>
+</footer>
+</div>
+</body>
+</html>

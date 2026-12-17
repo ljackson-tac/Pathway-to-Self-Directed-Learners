@@ -38,7 +38,7 @@
 const tiers = [
  {t:"ROUTINES & PROCEDURES", s:"Teach, rehearse, reinforce. Predictable structures free the brain to learn.", c:"Harry & Rosemary Wong · Marzano · Lemov", d:"2c / 2d", fill:"#0F2346", ink:"#fff"},
  {t:"RELATIONSHIPS & A SAFE CLIMATE", s:"Respect, rapport, and belonging. Students take risks when they feel safe.", c:"Marzano · Hattie · Rita Pierson", d:"2a", fill:"#17406B", ink:"#fff"},
- {t:"CLARITY & HIGH EXPECTATIONS", s:"Clear learning targets and success criteria. Every student knows the goal and believes they can reach it.", c:"Hattie · Rosenshine", d:"1c / 2b", fill:"#126E82", ink:"#fff"},
+ {t:"CLARITY & HIGH EXPECTATIONS", s:"Clear learning targets and success criteria. Every student knows the goal and believes they can reach it.", c:"Hattie · Rosenshine", d:"2b / 3a", fill:"#126E82", ink:"#fff"},
  {t:"ACTIVE, EXPLICIT INSTRUCTION", s:"Model, guide, check. I do, we do, you do together, you do alone. Every student responds, not just volunteers.", c:"Rosenshine · Fisher & Frey · Lemov", d:"3a / 3c", fill:"#178F86", ink:"#fff"},
  {t:"FORMATIVE ASSESSMENT & FEEDBACK", s:"Check for understanding constantly; feedback moves learning forward.", c:"Dylan Wiliam · Hattie & Timperley", d:"3d", fill:"#3A9A55", ink:"#fff"},
  {t:"STUDENT VOICE, CHOICE & COLLABORATION", s:"Discussion, peer learning, and meaningful choices build ownership and motivation.", c:"Deci & Ryan · Kagan · Danielson", d:"3b / 3c", fill:"#C99A1E", ink:"#0F2346"},
@@ -84,14 +84,31 @@ tiers.forEach((tr,i)=>{
   tg.innerHTML=`<div class="pill"><b>TIER ${i+1} · DANIELSON</b>${tr.d}${tr.note?`<small>${tr.note}</small>`:''}</div><div class="conn"></div>`;
   layer.appendChild(tg);
 });
-// apex cap + star
-const ytop=YB[6]-HS[6], capB=ytop-G, capH=100, hc=half(ytop)-2;
-el('circle',{cx:CX,cy:capB-capH+4,r:120,fill:'url(#glow)'});
-el('path',{d:`M${CX-hc},${capB} L${CX+hc},${capB} L${CX},${capB-capH} Z`,fill:'url(#cap)',filter:'url(#sh)'});
-const star=(cx,cy,R,r)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:R;p+=(k?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
-el('path',{d:star(CX,capB-capH-4,34,14),fill:'#fff',stroke:'#F4BE2E','stroke-width':3,'stroke-linejoin':'round'});
-// sparkles
-[[CX-70,capB-capH-40,7],[CX+78,capB-capH-28,5],[CX+50,capB-capH-70,4]].forEach(([x,y,s])=>el('path',{d:star(x,y,s*2,s*0.6),fill:'#F4BE2E'}));
+const LHH=230;
+// Lighthouse top: beams, lantern room with lamp, gallery railing, domed roof, finial. Returns SVG markup; bottom sits at y=b.
+const lhTop=({cx,b,hc,h,beam,lw})=>{
+  const f=n=>+n.toFixed(1), dk='#1E293B', deckH=h*.06, Lw=lw||Math.min(2*hc*.5,h*.62), LH=h*.42,
+    Ly=b-deckH-LH, ly=Ly+LH*.5, rh=h*.2, oh=h*.06, dw=hc+h*.07, railH=h*.13, sw=Math.max(1.2,h*.016);
+  let s='';
+  [-1,1].forEach(d=>{const x0=cx+d*Lw/2,x1=x0+d*beam;
+    s+=`<polygon points="${f(x0)},${f(ly-LH*.16)} ${f(x1)},${f(ly-LH*.62)} ${f(x1)},${f(ly+LH*.62)} ${f(x0)},${f(ly+LH*.16)}" fill="#FDE047" opacity=".5"/>`});
+  s+=`<rect x="${f(cx-Lw/2)}" y="${f(Ly)}" width="${f(Lw)}" height="${f(LH)}" fill="#FDE047" stroke="${dk}" stroke-width="${f(sw*1.6)}"/>`;
+  [.25,.75].forEach(k=>s+=`<line x1="${f(cx-Lw/2+Lw*k)}" y1="${f(Ly)}" x2="${f(cx-Lw/2+Lw*k)}" y2="${f(Ly+LH)}" stroke="${dk}" stroke-width="${f(sw)}"/>`);
+  s+=`<circle cx="${f(cx)}" cy="${f(ly)}" r="${f(LH*.24)}" fill="#F59E0B"/><circle cx="${f(cx)}" cy="${f(ly)}" r="${f(LH*.11)}" fill="#FFF7D6"/>`;
+  s+=`<path d="M${f(cx-Lw/2-oh)},${f(Ly)} C${f(cx-Lw/2)},${f(Ly-rh*1.3)} ${f(cx+Lw/2)},${f(Ly-rh*1.3)} ${f(cx+Lw/2+oh)},${f(Ly)} Z" fill="${dk}"/>`;
+  const ft=Ly-rh*.98;
+  s+=`<line x1="${f(cx)}" y1="${f(ft)}" x2="${f(cx)}" y2="${f(ft-h*.12)}" stroke="${dk}" stroke-width="${f(sw*1.3)}"/><circle cx="${f(cx)}" cy="${f(ft-h*.12)}" r="${f(h*.025)}" fill="${dk}"/>`;
+  const n=Math.max(6,Math.round(dw*2/(h*.1)));
+  for(let k=0;k<=n;k++){const x=cx-dw+2*dw*k/n;s+=`<rect x="${f(x-sw/2)}" y="${f(b-deckH-railH)}" width="${f(sw)}" height="${f(railH)}" fill="${dk}"/>`}
+  s+=`<rect x="${f(cx-dw)}" y="${f(b-deckH-railH)}" width="${f(2*dw)}" height="${f(sw*1.4)}" fill="${dk}"/>`;
+  s+=`<rect x="${f(cx-dw-h*.02)}" y="${f(b-deckH)}" width="${f(2*dw+h*.04)}" height="${f(deckH)}" rx="${f(deckH*.2)}" fill="${dk}"/>`;
+  return {svg:s, top:ft-h*.12-h*.025};
+};
+// lighthouse top over the tiers
+const ytop=YB[6]-HS[6], capB=ytop-G, hc=half(ytop)-2;
+const LT=lhTop({cx:CX,b:capB,hc,h:LHH,beam:380});
+svg.insertAdjacentHTML('beforeend',LT.svg);
+const capH=capB-LT.top;
 
 // right arrow
 const AX=CX+W0/2+90, Ay1=BASE, Ay2=capB-capH;
@@ -105,6 +122,6 @@ end(Ay1+30,'TEACHER','#0F2346');end(Ay2-16,'STUDENT','#B5870F');
 const cap1=document.createElement('div');cap1.className='caption';cap1.style.top=(BASE+48)+'px';
 cap1.textContent='Without the foundation, nothing above it stands.';layer.appendChild(cap1);
 const lg=document.createElement('div');lg.className='legend';lg.style.top=(BASE+100)+'px';
-lg.innerHTML='Left tags show the aligned <em>Danielson Framework for Teaching</em> components &nbsp;·&nbsp; Build from the bottom up';layer.appendChild(lg);
+lg.innerHTML='Left tags show the aligned components of TAC&rsquo;s <em>modified Danielson Framework</em> (PDP) &nbsp;·&nbsp; Build from the bottom up';layer.appendChild(lg);
 </script>
 </body></html>
